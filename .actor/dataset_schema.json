@@ -1,0 +1,41 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Windows Packages (Chocolatey & Winget)",
+      "transformation": {
+        "fields": [
+          "source",
+          "packageId",
+          "title",
+          "version",
+          "publisher",
+          "downloadCount",
+          "isApproved",
+          "scanStatus",
+          "dependencyCount",
+          "license",
+          "updatedAt",
+          "packageUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "source": { "label": "Source", "format": "text" },
+          "packageId": { "label": "Package ID", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "version": { "label": "Version", "format": "text" },
+          "publisher": { "label": "Publisher", "format": "text" },
+          "downloadCount": { "label": "Downloads", "format": "number" },
+          "isApproved": { "label": "Approved", "format": "boolean" },
+          "scanStatus": { "label": "Scan Status", "format": "text" },
+          "dependencyCount": { "label": "Deps", "format": "number" },
+          "license": { "label": "License", "format": "text" },
+          "updatedAt": { "label": "Updated At", "format": "text" },
+          "packageUrl": { "label": "Package URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

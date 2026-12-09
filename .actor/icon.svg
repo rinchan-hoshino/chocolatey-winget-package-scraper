@@ -1,0 +1,16 @@
+<svg
+  width="100"
+  height="100"
+  viewBox="0 0 100 100"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M 12 12 L 56 12 L 88 44 L 88 88 L 48 88 A 36 36 0 0 1 12 52 Z"
+    fill="#0F766E"
+  />
+  <!-- Geometric 4-pane Windows + package grid mark on 4px grid -->
+  <path
+    d="M 28 32 H 48 V 52 H 28 Z M 52 32 H 72 V 52 H 52 Z M 28 56 H 48 V 76 H 28 Z M 52 56 H 64 V 68 H 52 Z M 64 68 H 72 V 76 H 64 Z"
+    fill="#FFFFFF"
+  />
+</svg>

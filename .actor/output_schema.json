@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output schema of Chocolatey & Winget Windows Package Scraper",
+  "properties": {
+    "packages": {
+      "type": "string",
+      "title": "Windows Packages Dataset",
+      "description": "Unified flat JSON records of Chocolatey and Winget Windows packages with structured dependencies and scan status metadata.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Per-source fetch counts, quota allocation, and diagnostics saved to the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

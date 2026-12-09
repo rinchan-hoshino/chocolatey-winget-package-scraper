@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "chocolatey-winget-package-scraper",
+  "title": "Chocolatey & Winget Windows Package Scraper",
+  "description": "Extract Windows software packages from Chocolatey OData v2 XML and Microsoft Winget into clean flat JSON with structured dependency arrays and VirusTotal scan status filters.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

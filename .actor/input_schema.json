@@ -1,0 +1,84 @@
+{
+  "title": "Chocolatey & Winget Windows Package Scraper Input",
+  "description": "Search, filter, and extract Windows software package metadata from Chocolatey Community Repository (OData v2 XML) and Winget (api.winget.run) into a unified flat JSON dataset.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "source": {
+      "title": "Package Source",
+      "type": "string",
+      "description": "Select which Windows package catalog(s) to scrape. When set to 'both', maxItems is split evenly between Chocolatey and Winget with automatic shortfall backfill.",
+      "editor": "select",
+      "enum": ["both", "chocolatey", "winget"],
+      "enumTitles": [
+        "Both (Chocolatey + Winget)",
+        "Chocolatey Community Repository",
+        "Winget (Microsoft Windows Package Manager)"
+      ],
+      "default": "both",
+      "prefill": "both"
+    },
+    "searchQuery": {
+      "title": "Search Query",
+      "type": "string",
+      "description": "Optional keyword to search across package IDs, titles, and tags (e.g. 'docker', 'python', 'vscode'). Leave empty to browse catalog listings.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": "docker"
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "How to order returned packages. Download count sorting applies natively to Chocolatey; Winget preserves API relevance order for 'downloads' and sorts stably within the fetched window for 'recent' and 'name'.",
+      "editor": "select",
+      "enum": ["downloads", "recent", "name"],
+      "enumTitles": [
+        "Most Downloaded (Chocolatey) / Relevance (Winget)",
+        "Most Recently Published / Updated",
+        "Package Name (A-Z)"
+      ],
+      "default": "downloads",
+      "prefill": "downloads"
+    },
+    "onlyApproved": {
+      "title": "Only Approved Packages (Chocolatey)",
+      "type": "boolean",
+      "description": "When enabled, restrict Chocolatey results to moderator-approved packages (IsApproved eq true).",
+      "editor": "checkbox",
+      "default": false
+    },
+    "scanStatusFilter": {
+      "title": "VirusTotal Scan Status Filter (Chocolatey)",
+      "type": "string",
+      "description": "Filter Chocolatey packages by PackageScanStatus (VirusTotal moderation scan result). Note: Winget does not expose scan status metadata.",
+      "editor": "select",
+      "enum": ["all", "NotFlagged", "Flagged", "Exempted", "Unknown"],
+      "enumTitles": [
+        "All Scan Statuses",
+        "NotFlagged (Clean)",
+        "Flagged",
+        "Exempted",
+        "Unknown"
+      ],
+      "default": "all"
+    },
+    "includePrerelease": {
+      "title": "Include Prerelease Versions (Chocolatey)",
+      "type": "boolean",
+      "description": "Include prerelease versions in Chocolatey queries (uses IsAbsoluteLatestVersion instead of IsLatestVersion).",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Maximum Packages to Return",
+      "type": "integer",
+      "description": "Total maximum number of package records to output across selected source(s).",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 30,
+      "prefill": 20
+    }
+  },
+  "required": []
+}
