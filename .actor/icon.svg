@@ -1,16 +1,108 @@
 <svg
-  width="100"
-  height="100"
-  viewBox="0 0 100 100"
   xmlns="http://www.w3.org/2000/svg"
+  width="512"
+  height="512"
+  viewBox="0 0 512 512"
 >
-  <path
-    d="M 12 12 L 56 12 L 88 44 L 88 88 L 48 88 A 36 36 0 0 1 12 52 Z"
-    fill="#0F766E"
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1F3A" />
+      <stop offset="100%" stop-color="#0F5257" />
+    </linearGradient>
+    <radialGradient id="glow" cx="256" cy="240" r="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0B1F3A" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="whitePane" x1="92" y1="92" x2="244" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E2F1FF" />
+    </linearGradient>
+    <linearGradient id="cyanPane" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="chocoGold" x1="348" y1="92" x2="420" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <linearGradient id="wingMint" x1="268" y1="268" x2="420" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4" />
+      <stop offset="100%" stop-color="#2DD4BF" />
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed rounded-square backdrop -->
+  <rect x="0" y="0" width="512" height="512" rx="108" fill="url(#bg)" />
+  <rect x="0" y="0" width="512" height="512" rx="108" fill="url(#glow)" />
+  <rect
+    x="4"
+    y="4"
+    width="504"
+    height="504"
+    rx="104"
+    fill="none"
+    stroke="#38BDF8"
+    stroke-opacity="0.18"
+    stroke-width="3"
   />
-  <!-- Geometric 4-pane Windows + package grid mark on 4px grid -->
+
+  <!-- Centered 4-pane Windows Package Cube (328x328, x:92..420, y:92..420, ~64% of canvas) -->
+  <!-- Top-Left Pane: Crisp White -->
+  <rect x="92" y="92" width="152" height="152" rx="26" fill="url(#whitePane)" />
+
+  <!-- Top-Right Pane: Sky-Cyan with carved corner channel for Chocolatey amber-gold cube notch -->
   <path
-    d="M 28 32 H 48 V 52 H 28 Z M 52 32 H 72 V 52 H 52 Z M 28 56 H 48 V 76 H 28 Z M 52 56 H 64 V 68 H 52 Z M 64 68 H 72 V 76 H 64 Z"
-    fill="#FFFFFF"
+    d="M 294 92
+       L 328 92
+       Q 336 92 336 100
+       L 336 156
+       Q 336 176 356 176
+       L 412 176
+       Q 420 176 420 184
+       L 420 218
+       Q 420 244 394 244
+       L 294 244
+       Q 268 244 268 218
+       L 268 118
+       Q 268 92 294 92 Z"
+    fill="url(#cyanPane)"
+  />
+
+  <!-- Warm Amber-Gold Chocolatey Cube Notch (top-right corner) -->
+  <rect x="352" y="92" width="68" height="68" rx="16" fill="url(#chocoGold)" />
+
+  <!-- Bottom-Left Pane: Sky-Cyan -->
+  <rect x="92" y="268" width="152" height="152" rx="26" fill="url(#cyanPane)" />
+
+  <!-- Bottom-Right Pane: Mint-Teal Winget Wing / Chevron Badge -->
+  <rect
+    x="268"
+    y="268"
+    width="152"
+    height="152"
+    rx="26"
+    fill="#0B1F3A"
+    fill-opacity="0.55"
+    stroke="#2DD4BF"
+    stroke-opacity="0.45"
+    stroke-width="4"
+  />
+  <!-- Upper wing chevron -->
+  <path
+    d="M 296 306 L 344 342 L 392 306"
+    fill="none"
+    stroke="url(#wingMint)"
+    stroke-width="22"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Lower wing chevron -->
+  <path
+    d="M 296 352 L 344 388 L 392 352"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="22"
+    stroke-linecap="round"
+    stroke-linejoin="round"
   />
 </svg>
