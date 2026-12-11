@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "chocolatey-winget-package-scraper": {
+      "url": "https://mcp.apify.com/?tools=rinchan-hoshino/chocolatey-winget-package-scraper",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}

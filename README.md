@@ -1,5 +1,10 @@
 # Chocolatey & Winget Windows Package Scraper
 
+[![Apify Actor](https://img.shields.io/badge/Apify_Store-chocolatey--winget--package--scraper-00C853?logo=apify&logoColor=white)](https://apify.com/rinchan-hoshino/chocolatey-winget-package-scraper)
+[![MCP Ready](https://img.shields.io/badge/MCP-Apify_MCP_Server-4F46E5)](https://mcp.apify.com/?tools=rinchan-hoshino/chocolatey-winget-package-scraper)
+
+**Run on Apify Store:** [https://apify.com/rinchan-hoshino/chocolatey-winget-package-scraper](https://apify.com/rinchan-hoshino/chocolatey-winget-package-scraper)
+
 Extract Windows software package catalogs from **Chocolatey Community Repository (OData v2 Atom/XML)** and **Microsoft Winget (`api.winget.run`)** into a unified, clean flat JSON dataset — with structured dependency arrays, VirusTotal security scan status filtering, and zero browser overhead.
 
 ## Why Use This Actor?
@@ -87,6 +92,32 @@ Every item pushed to the default Dataset follows the same unified flat schema:
 ```
 
 A `RUN_SUMMARY` record is also written to the default Key-Value Store containing per-source counts, quota allocation, and diagnostics.
+
+## AI Agent & Apify MCP Server
+
+Connect Claude Desktop, Cursor, Windsurf, or any MCP-compatible DevSecOps/ITAM agent directly to `rinchan-hoshino/chocolatey-winget-package-scraper` via the official **Apify MCP Server**:
+
+```json
+{
+  "mcpServers": {
+    "choco-winget-scraper": {
+      "url": "https://mcp.apify.com/?tools=rinchan-hoshino/chocolatey-winget-package-scraper",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+## Examples
+
+Runnable API & MCP snippets using `APIFY_TOKEN` from your environment are in [`examples/`](./examples/):
+
+- [`examples/run_actor.py`](./examples/run_actor.py) — Python stdlib (`urllib.request`)
+- [`examples/run-actor.mjs`](./examples/run-actor.mjs) — Node.js 20+ native `fetch`
+- [`examples/run-actor.sh`](./examples/run-actor.sh) — cURL
+- [`examples/mcp-config.json`](./examples/mcp-config.json) — Hosted `mcp.apify.com` client config
 
 ## Limitations & Notes
 
